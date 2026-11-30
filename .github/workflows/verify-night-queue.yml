@@ -24,7 +24,7 @@ jobs:
           mkdir -p live
           for W in maple4k maplehd maplestreamtv iptvmapletv iptvmojo mojo4ktv buyiptvnorway norgesiptv flimmerkanal iptvvde mojo4kde streamdeutschland mojo4kfr streambleu; do
             curl -sS -m 30 "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/workers/scripts/iptv-trial-$W/content/v2" -H "Authorization: Bearer ${CF_TOKEN}" -o live/iptv-trial-$W.js
-            echo "iptv-trial-$W | bytes=$(wc -c < live/iptv-trial-$W.js) | send_client=$(grep -c 'INVOICE_MODE = "send_client"' live/iptv-trial-$W.js || true) | queue=$(grep -c 'async function flushQueue' live/iptv-trial-$W.js || true)"
+            echo "iptv-trial-$W | bytes=$(wc -c < live/iptv-trial-$W.js) | send_client=$(grep -c 'INVOICE_MODE = "send_client"' live/iptv-trial-$W.js || true) | queue=$(grep -c 'async function flushQueue' live/iptv-trial-$W.js || true) | design_v2=$(grep -c "const FONT2 = \"'Trebuchet MS'" live/iptv-trial-$W.js || true) | contact_box=$(grep -c '^const CONTACT = {' live/iptv-trial-$W.js || true)"
           done
       - name: Fake-clock test on the live code
         run: node scripts/night-queue-test.mjs live
