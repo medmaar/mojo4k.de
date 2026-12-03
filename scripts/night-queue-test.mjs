@@ -11,9 +11,9 @@ import os from "node:os";
 import { pathToFileURL } from "node:url";
 
 const LINKS = {
-  9: "croissPourseniorset", 18: "LibroAttivitaViaggioper", 27: "EserciziVariati", 29: "EserciziVariati", 36: "EdizioneEserciziVariati", 39: "CruciverbaperNonni", 45: "MemoriaperAnzianiIntelligenti", 49: "MotsMlsMalvoyants", 50: "CapolavoriePagineImmortali", 69: "GiochidiMemoriaperAnzianiunviaggio", 75: "MusicaeVitadiPaese", 89: "CruciverbaPerAnzianieAdulti", 99: "VeneziaeCittdArteCofanetto", 105: "ParoleIntrecciateper", 120: "AttivitaCaratteriGrandiperAnziani", 135: "IntrecciateperAnzianie", 140: "MemorieFesteSporteSaggezza", 175: "OttoLibridaNordaSud", 180: "GrandeRaccoltadellaVita", 225: "NaturaeSaporiCofanetto",
+  9: "lL8NLC8", 18: "BnmIYya", 27: "H47DiQk", 29: "GKRiJs6", 36: "z2HuAFc", 39: "oVsumkG", 45: "wXnxFrE", 49: "FFjfZVW", 50: "Alg4GUw", 69: "UXeVSwz", 75: "51h4qJB", 89: "7Lodm65", 99: "MYrdSRm", 105: "CfK4Uaf", 120: "2WqpZOl", 135: "6TVkVSb", 140: "FLKfOEX", 175: "O30lMuK", 180: "3d9QYSq", 225: "Wz6iafe",
 };
-const url = (k) => `https://www.thewordshome.com/l/${k}?wanted=true`;
+const url = (k) => `https://shoppy.gg/product/${k}`;
 // [months, devices, price] for the USD/EUR plans, and mojo4k.uk's GBP plans with the USD price they map to.
 const PLANS = [[1,1,9],[3,1,29],[6,1,39],[12,1,49],[1,2,18],[3,2,50],[6,2,69],[12,2,89],[1,3,27],[3,3,75],[6,3,105],[12,3,135],
   [1,4,36],[3,4,99],[6,4,140],[12,4,180],[1,5,45],[3,5,120],[6,5,175],[12,5,225]];
