@@ -9,9 +9,9 @@ import os from "node:os";
 import { pathToFileURL } from "node:url";
 
 const LINKS = {
-  9: "lL8NLC8", 18: "BnmIYya", 27: "H47DiQk", 29: "GKRiJs6", 36: "z2HuAFc", 39: "oVsumkG", 45: "wXnxFrE", 49: "FFjfZVW", 50: "Alg4GUw", 69: "UXeVSwz", 75: "51h4qJB", 89: "7Lodm65", 99: "MYrdSRm", 105: "CfK4Uaf", 120: "2WqpZOl", 135: "6TVkVSb", 140: "FLKfOEX", 175: "O30lMuK", 180: "3d9QYSq", 225: "Wz6iafe",
+  9: "https://www.copperkitepressbooks.com/l/Feathers?wanted=true", 18: "https://copperkitepress.gumroad.com/l/Flutter?wanted=true", 27: "https://www.copperkitepressbooks.com/l/Dragon?wanted=true", 29: "https://www.copperkitepressbooks.com/l/Dragon?wanted=true", 36: "https://www.copperkitepressbooks.com/l/Trailhead?wanted=true", 39: "https://www.copperkitepressbooks.com/l/Pebble?wanted=true", 45: "https://www.copperkitepressbooks.com/l/Farmyard?wanted=true", 49: "https://www.copperkitepressbooks.com/l/WhiskersandWags?wanted=true", 50: "https://www.copperkitepressbooks.com/l/WhiskersandWags?wanted=true", 69: "https://copperkitepress.gumroad.com/l/KeyChanges?wanted=true", 75: "https://www.copperkitepressbooks.com/l/Rainforest?wanted=true", 89: "https://www.copperkitepressbooks.com/l/Lab?wanted=true", 99: "https://www.copperkitepressbooks.com/l/Trivia?wanted=true", 105: "https://copperkitepress.gumroad.com/l/Parrot?wanted=true", 120: "https://www.copperkitepressbooks.com/l/Junction?wanted=true", 135: "https://www.copperkitepressbooks.com/l/Casebook?wanted=true", 140: "https://www.copperkitepressbooks.com/l/PassporttoTrivia?wanted=true", 175: "https://www.copperkitepressbooks.com/l/WordsoftheRainforest?wanted=true", 180: "https://www.copperkitepressbooks.com/l/WagsSpot?wanted=true", 225: "https://www.copperkitepressbooks.com/l/CopperKite?wanted=true",
 };
-const url = (k) => `https://shoppy.gg/product/${k}`;
+const url = (k) => k;
 // [months, devices, price] for the USD/EUR plans, and mojo4k.uk's GBP plans with the USD price they map to.
 const PLANS = [[1,1,9],[3,1,29],[6,1,39],[12,1,49],[1,2,18],[3,2,50],[6,2,69],[12,2,89],[1,3,27],[3,3,75],[6,3,105],[12,3,135],
   [1,4,36],[3,4,99],[6,4,140],[12,4,180],[1,5,45],[3,5,120],[6,5,175],[12,5,225]];
