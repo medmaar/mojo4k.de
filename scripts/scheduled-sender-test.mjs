@@ -1,5 +1,5 @@
 // Usage: node scheduled-sender-test.mjs <mojo4k.de worker.js or live download>
-// Fake-clock test of mojo4k.de's hourly scheduled sender: it must call every site's flush outside 01-04 UTC.
+// Fake-clock test of mojo4k.de's hourly scheduled sender: it must call every site's flush at any hour.
 import { pathToFileURL } from "node:url"; import fs from "node:fs";
 const RealDate = Date; let now = 0;
 globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [now])); } static now() { return now; } };
@@ -16,14 +16,16 @@ const env = { TRIALS: kv, RESEND_KEY: "x" };
 for (const b of ["FLUSH_MAPLE4K","FLUSH_MAPLEHD","FLUSH_MAPLESTREAMTV","FLUSH_IPTVMAPLETV","FLUSH_IPTVMOJO","FLUSH_MOJO4KTV","FLUSH_BUYIPTVNORWAY","FLUSH_FLIMMERKANAL","FLUSH_IPTVVDE","FLUSH_STREAMDEUTSCHLAND","FLUSH_MOJO4KFR","FLUSH_STREAMBLEU"])
   env[b] = { fetch: async (u) => { calls.push(b + " " + new URL(u).pathname); return new Response('{"ok":true,"sent":0}'); } };
 let fail = 0;
-// queue a night order on mojo4k.de at 02:00, then run the cron at 03:00 (nothing) and 05:00 (all sites + the order).
-now = RealDate.parse("2026-11-20T02:00:00Z");
-await mod.default.fetch(new Request("https://w/invoice", { method: "POST", headers: { Origin: "https://mojo4k.de" }, body: JSON.stringify({ name: "A", email: "a@example.com", plan: "12 Monate / 1 Gerät / 49 €" }) }), env, {});
-for (const [t, expect] of [["03:00", 0], ["05:00", 13]]) {
+// Simulate an invoice left in KV by the previous version, then run two hourly flushes.
+const queuedAt = "2026-11-20T02:00:00.000Z";
+await kv.put(`invoiceq:mojo4k.de:${queuedAt}:test`, JSON.stringify({
+  name: "A", email: "a@example.com", planText: "12 Monate / 1 Gerät / 49 €", at: queuedAt, tries: 0,
+}));
+for (const t of ["03:00", "05:00"]) {
   now = RealDate.parse(`2026-11-20T${t}:00Z`); calls.length = 0; sent = []; const ps = [];
   await mod.default.scheduled({}, env, { waitUntil: (p) => ps.push(p) }); await Promise.allSettled(ps);
   const toClient = sent.filter((e) => [].concat(e.to).includes("a@example.com")).length;
-  const ok = calls.length === expect && toClient === (t === "05:00" ? 1 : 0);
+  const ok = calls.length === 13 && toClient === (t === "03:00" ? 1 : 0);
   if (!ok) fail++;
   console.log(t, "site flush calls:", calls.length, "client invoices:", toClient, ok ? "PASS" : "FAIL");
 }

@@ -1,9 +1,7 @@
-name: Verify live invoices and night queue
+name: Verify 24-hour invoice delivery
 
-# Read-only: downloads the code each live trial Worker is running and runs its invoice handler with a fake
-# clock, fake KV and fake Resend (never sends an email). Checks every price gets its own link from 05:00 to
-# 00:59 UTC, night orders (01:00 to 04:59) are queued, and the 05:00 flush sends each one exactly once.
-# mojo4k.uk (Pages) is tested from this commit's copy of its invoice.js when given, and its live route is pinged.
+# Downloads live Worker code and tests immediate invoice delivery and the old queue
+# with a fake clock, fake KV and fake Resend.
 
 on:
   workflow_dispatch:
@@ -35,7 +33,7 @@ jobs:
         run: |
           curl -sS -m 30 "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/workers/scripts/iptv-trial-mojo4kde/settings" -H "Authorization: Bearer ${CF_TOKEN}" \
             | python3 -c "import sys,json; d=json.load(sys.stdin); print('success:', d.get('success'), d.get('errors')); [print(b.get('type'), b.get('name'), b.get('service','')) for b in (d.get('result') or {}).get('bindings', []) if b.get('type') != 'secret_text']"
-      - name: Live /invoice-flush routes answer (daytime run sends only what is queued)
+      - name: Live /invoice-flush routes
         if: always()
         run: |
           for U in https://iptv-trial-maple4k.medmaar.workers.dev https://iptv-trial-mojo4kde.medmaar.workers.dev https://mojo4k.uk/api; do
@@ -60,6 +58,6 @@ jobs:
           python3 -c "import json,sys; print(json.dumps({'query':sys.argv[1],'variables':{'a':sys.argv[2],'s':sys.argv[3],'u':sys.argv[4]}}))" "$Q" "$CF_ACCOUNT" "$SINCE" "$UNTIL" > q.json
           curl -sS -m 30 https://api.cloudflare.com/client/v4/graphql -H "Authorization: Bearer ${CF_TOKEN}" -H "Content-Type: application/json" --data @q.json \
             | python3 -c "import sys,json; d=json.load(sys.stdin); print('errors:', d.get('errors')); [print(x) for a in ((d.get('data') or {}).get('viewer') or {}).get('accounts', []) for x in a.get('workersInvocationsScheduled', [])]"
-      - name: Last run of mojo4k.de's hourly night-invoice sender
+      - name: Last run of mojo4k.de's hourly invoice queue sender
         if: always()
         run: curl -sS -m 30 https://iptv-trial-mojo4kde.medmaar.workers.dev/invoice-queue-status; echo

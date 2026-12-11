@@ -1,9 +1,6 @@
-name: Send night invoices (05:00 UTC)
+name: Flush previously queued invoices
 
-# Invoices for orders placed from 01:00 to 04:59 UTC are saved in each site's Worker KV and emailed
-# from 05:00 UTC. This calls every site's /invoice-flush at 05:00 UTC and a few times after (GitHub can
-# start scheduled runs late). Safe to run any time: each call only sends invoices still waiting, once.
-# Daytime orders also send anything left in the queue.
+# Backup for the hourly Worker cron while invoices from the old overnight queue remain.
 
 on:
   schedule:
