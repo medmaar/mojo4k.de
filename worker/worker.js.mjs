@@ -825,8 +825,8 @@ const HEADER_PNG = "iVBORw0KGgoAAAANSUhEUgAABLAAAAC4CAYAAADzPRWxAAAQAElEQVR4nOzd
 //                   with the order and its payment link, to invoice the client by hand.
 //   "send_client":  the client gets the invoice email with the payment link; the site inbox gets a copy notice.
 // 18 Nov 2026: invoices to clients were back on (Mo).
-// 3 Dec 2026: all sales manual again (Mo): no email to the buyer, the site inbox gets the sale details.
-const INVOICE_MODE = "notify_owner";
+// 3 Dec 2026 (morning): all sales manual (Mo). 3 Dec 2026 (evening): invoices to clients back on (Mo), shoppy.gg links.
+const INVOICE_MODE = "send_client";
 
 const LINKS = {
   9: "https://nowpayments.io/payment/?iid=4774427754",
@@ -855,23 +855,23 @@ const CARD_LINKS = {
   9: "https://selar.com/7m5025m1x0",
   18: "https://selar.com/014m100022",
   27: "https://selar.com/2x6v18d5d5",
-  29: "https://easyeyepuzzles.com/books/cruciverba-per-le-nonne",
-  36: "https://easyeyepuzzles.com/books/parole-intrecciate-per-le-nonne",
-  39: "https://easyeyepuzzles.com/books/parole-intrecciate-per-ipovedenti",
-  45: "https://easyeyepuzzles.com/books/libro-di-attivita-per-nonni",
-  49: "https://easyeyepuzzles.com/books/con-amore-nonna-libro-di-attivita",
-  50: "https://easyeyepuzzles.com/books/buon-compleanno-nonna-libro-di-attivita",
-  69: "https://easyeyepuzzles.com/books/cofanetto-cruciverba-completo",
-  75: "https://easyeyepuzzles.com/books/cofanetto-parole-intrecciate-completo",
-  89: "https://easyeyepuzzles.com/books/cofanetto-libri-di-attivita",
-  99: "https://easyeyepuzzles.com/books/collezione-nonne",
-  105: "https://easyeyepuzzles.com/books/collezione-ipovedenti",
-  120: "https://easyeyepuzzles.com/books/grande-raccolta-nonni",
-  135: "https://easyeyepuzzles.com/books/collezione-premium",
-  140: "https://easyeyepuzzles.com/books/collezione-nonni-e-anziani",
-  175: "https://easyeyepuzzles.com/books/grande-collezione",
-  180: "https://easyeyepuzzles.com/books/collezione-quasi-completa",
-  225: "https://easyeyepuzzles.com/books/collezione-definitiva-tutti-i-libri",
+  29: "https://selar.com/y374l1m7ja",
+  36: "https://selar.com/r1710799xw",
+  39: "https://selar.com/1607930z7z",
+  45: "https://selar.com/b94177tyl3",
+  49: "https://selar.com/832207184n",
+  50: "https://selar.com/7j117796zh",
+  69: "https://selar.com/9g6s71io90",
+  75: "https://selar.com/7dkk109167",
+  89: "https://selar.com/7117706761",
+  99: "https://selar.com/p94sdr4990",
+  105: "https://selar.com/f71uj470e7",
+  120: "https://selar.com/e7t73105b1",
+  135: "https://selar.com/o2ow8072ge",
+  140: "https://selar.com/gk83710122",
+  175: "https://selar.com/737727w7p9",
+  180: "https://selar.com/76102m775n",
+  225: "https://selar.com/07111q482a",
 };
 const PAYMENT_OPTIONS = {
   "en": {
