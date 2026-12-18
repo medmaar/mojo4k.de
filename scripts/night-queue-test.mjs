@@ -68,10 +68,15 @@ let fail = 0, n = 0;
 const check = (ok, label, extra) => { n++; if (!ok) { fail++; console.log("  FAIL", label, extra ?? ""); } return ok; };
 
 function checkButtons(html, domain, amount, links, cards) {
-  const paypal = html.indexOf(`href="https://${domain}/paypal?amountUsd=${amount}&amp;`);
-  const card = cards[amount] ? html.indexOf(`href="${cards[amount].replaceAll("&", "&amp;")}"`) : -1;
-  const crypto = links[amount] ? html.indexOf(`href="${links[amount].replaceAll("&", "&amp;")}"`) : -1;
-  return paypal >= 0 && card > paypal && crypto > card;
+  const hrefs = [...html.matchAll(/<a href="([^"]+)"[^>]*>[^<]* &nbsp;&rarr;<\/a>/g)].map(([, href]) => href);
+  const [paypal, ...otherButtons] = hrefs;
+  const paypalPrefix = `https://${domain}/paypal?amountUsd=${amount}&amp;`;
+  const crypto = links[amount];
+  const card = cards[amount];
+  if (!paypal?.startsWith(paypalPrefix) || !crypto) return false;
+  const expected = (card ? [card, crypto] : [crypto]).map((url) => url.replaceAll("&", "&amp;"));
+  return otherButtons.length === expected.length &&
+    expected.every((href, index) => otherButtons[index] === href);
 }
 
 async function runSite(label, domain, call, plans, links, cards) {
@@ -99,7 +104,7 @@ async function runSite(label, domain, call, plans, links, cards) {
     const r = await order(e, plan, c);
     const toC = r.mails.filter((m) => [].concat(m.to).includes(c));
     check(r.status === 200 && r.j.invoice === true && toC.length === 1 && checkButtons(toC[0].html, domain, usd, links, cards),
-      `${domain} ${t} ${plan} → PayPal, card, and crypto buttons for the correct price`, r.mails.map((m) => m.subject));
+      `${domain} ${t} ${plan} → configured payment buttons for the correct price`, r.mails.map((m) => m.subject));
     check(![...kv.m.keys()].some((key) => key.startsWith("invoiceq:")), `${domain} ${t} leaves no queued invoice`);
     check(r.mails.length === 2 && r.mails.some((m) => m.subject.startsWith(`invoice / ${domain} / $${usd} /`)), `${domain} ${t} ${plan} admin copy`, r.mails.map((m) => m.subject));
   }
